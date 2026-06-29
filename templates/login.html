@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-card">
+
+        <div class="logo-section">
+            <h1>📊</h1>
+            <h2>Student Performance Analysis</h2>
+            <p>AI-Powered Academic Performance Dashboard</p>
+        </div>
+
+        <form action="/dashboard" method="POST">
+
+            <div class="input-group">
+                <label>Roll Number</label>
+                <input
+                    type="text"
+                    name="roll_no"
+                    placeholder="Enter Roll Number (e.g. R001)"
+                    required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="footer-text">
+            Analyze performance, strengths, growth trends and AI insights.
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- PROFILE CARD -->
+<div class="profile-card">
+
+    <img src="{{ url_for('static', filename=photo_path) }}"
+         alt="Student Photo">
+
+    <div class="student-info">
+
+        <h2>{{ student.Name }}</h2>
+
+        <p><strong>Roll No:</strong> {{ student.Roll_No }}</p>
+
+        <p><strong>Current Year:</strong> {{ student.Year }}</p>
+
+        <p><strong>Grade:</strong> {{ student.Overall_Grade }}</p>
+
+    </div>
+
+</div>
+    
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>🏆 Strongest Subject</h3>
+            <p>{{ strongest_subject }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>📚 Weakest Subject</h3>
+            <p>{{ weakest_subject }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>📈 Growth Trend</h3>
+            <p>{{ trend }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>🚀 Improvement</h3>
+            <p>{{ improvement_percentage }}%</p>
+        </div>
+
+    </div>
+
+
+    <!-- MARKSHEET -->
+
+    <div class="marks-card">
+
+        <h2>Current Year Marksheet</h2>
+
+        <table>
+
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+
+            <tr>
+                <td>Math</td>
+                <td>{{ student.Math }}</td>
+            </tr>
+
+            <tr>
+                <td>Science</td>
+                <td>{{ student.Science }}</td>
+            </tr>
+
+            <tr>
+                <td>English</td>
+                <td>{{ student.English }}</td>
+            </tr>
+
+            <tr>
+                <td>Hindi</td>
+                <td>{{ student.Hindi }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- GRAPHS -->
+
+    <div class="graphs-container">
+
+        <div class="graph-card">
+
+            <h2>📈 5-Year Performance Trend</h2>
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+        <div class="graph-card">
+
+            <h2>📊 Subject Performance</h2>
+
+            <canvas id="subjectChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI REMARK -->
+
+    <div class="remark-card">
+
+        <h2>🤖 AI Generated Remark</h2>
+
+        <p>{{ remark }}</p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const years = {{ years | tojson }};
+const performance = {{ performance | tojson }};
+
+new Chart(
+    document.getElementById('performanceChart'),
+    {
+        type: 'line',
+
+        data: {
+            labels: years,
+
+            datasets: [{
+                label: 'Average Marks',
+                data: performance,
+                borderColor: '#2563eb',
+                backgroundColor: '#2563eb',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    }
+);
+
+
+const subjects = {{ subject_names | tojson }};
+const marks = {{ subject_marks | tojson }};
+
+new Chart(
+    document.getElementById('subjectChart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: subjects,
+
+            datasets: [{
+                label: 'Marks',
+                data: marks,
+
+                backgroundColor: [
+                    '#2563eb',
+                    '#3b82f6',
+                    '#60a5fa',
+                    '#93c5fd'
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
